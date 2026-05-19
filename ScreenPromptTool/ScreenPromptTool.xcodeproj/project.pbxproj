@@ -17,7 +17,6 @@
 		A108 /* BaseConfigColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = F108 /* BaseConfigColumn.swift */; };
 		A109 /* PromptPreviewColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = F109 /* PromptPreviewColumn.swift */; };
 		A110 /* XLSXParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F110 /* XLSXParser.swift */; };
-		A111 /* CSVParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F111 /* CSVParser.swift */; };
 		A112 /* PromptGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F112 /* PromptGenerator.swift */; };
 /* End PBXBuildFile section */
 
@@ -33,7 +32,6 @@
 		F108 /* BaseConfigColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseConfigColumn.swift; sourceTree = "<group>"; };
 		F109 /* PromptPreviewColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptPreviewColumn.swift; sourceTree = "<group>"; };
 		F110 /* XLSXParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XLSXParser.swift; sourceTree = "<group>"; };
-		F111 /* CSVParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVParser.swift; sourceTree = "<group>"; };
 		F112 /* PromptGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptGenerator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -100,7 +98,6 @@
 			isa = PBXGroup;
 			children = (
 				F110 /* XLSXParser.swift */,
-				F111 /* CSVParser.swift */,
 				F112 /* PromptGenerator.swift */,
 			);
 			path = Services;
@@ -184,7 +181,6 @@
 				A108 /* BaseConfigColumn.swift in Sources */,
 				A109 /* PromptPreviewColumn.swift in Sources */,
 				A110 /* XLSXParser.swift in Sources */,
-				A111 /* CSVParser.swift in Sources */,
 				A112 /* PromptGenerator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

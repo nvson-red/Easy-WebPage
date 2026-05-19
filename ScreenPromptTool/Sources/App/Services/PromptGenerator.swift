@@ -76,24 +76,40 @@ final class PromptGenerator {
         lines.append("### Màn \(index): \(screen.name)")
         lines.append("")
 
+        if !screen.summary.isEmpty {
+            lines.append("**Chức năng tóm tắt:** \(screen.summary)")
+            lines.append("")
+        }
+
         if !screen.description.isEmpty {
-            lines.append("**Mô tả:**")
+            lines.append("**Mô tả chi tiết:**")
             lines.append(screen.description)
             lines.append("")
         }
 
-        if !screen.features.isEmpty {
-            lines.append("**Tính năng chính:**")
-            for feat in screen.features.components(separatedBy: CharacterSet(charactersIn: ",;\n"))
-                                       .map({ $0.trimmingCharacters(in: .whitespaces) })
-                                       .filter({ !$0.isEmpty }) {
-                lines.append("- \(feat)")
-            }
-            lines.append("")
+        // Navigation
+        let navLine: String
+        switch screen.navigationType {
+        case .root:
+            navLine = "Màn gốc (Root) — không có màn nguồn"
+        case .push:
+            navLine = screen.navigationFrom.isEmpty
+                ? "Push từ màn khác"
+                : "Push từ `\(screen.navigationFrom)`"
+        case .present:
+            navLine = screen.navigationFrom.isEmpty
+                ? "Present (modal) từ màn khác"
+                : "Present (modal) từ `\(screen.navigationFrom)`"
+        case .tab:
+            navLine = screen.navigationFrom.isEmpty
+                ? "Thuộc TabBar"
+                : "Tab trong `\(screen.navigationFrom)`"
         }
+        lines.append("**Navigation:** \(navLine)")
+        lines.append("")
 
-        if !screen.flow.isEmpty {
-            lines.append("**Navigation flow:** `\(screen.flow)`")
+        if screen.imageData != nil {
+            lines.append("**Ảnh demo:** *(đính kèm trong file gốc)*")
             lines.append("")
         }
 
@@ -151,7 +167,7 @@ final class PromptGenerator {
     // MARK: - Helpers
 
     private func relevantSubspecsForScreen(_ screen: ScreenItem, from subspecs: Set<HRBaseSubspec>) -> [HRBaseSubspec] {
-        let combined = "\(screen.name) \(screen.description) \(screen.features) \(screen.notes)".lowercased()
+        let combined = "\(screen.name) \(screen.summary) \(screen.description) \(screen.notes)".lowercased()
         return HRBaseSubspec.allCases.filter { sub in
             guard subspecs.contains(sub) && !alwaysApplicableSubspecs(from: subspecs).contains(sub) else { return false }
             return screenMentions(combined, sub)
@@ -159,7 +175,7 @@ final class PromptGenerator {
     }
 
     private func relevantModulesForScreen(_ screen: ScreenItem, from modules: Set<HRMobileAdsModule>) -> [HRMobileAdsModule] {
-        let combined = "\(screen.name) \(screen.description) \(screen.features) \(screen.notes)".lowercased()
+        let combined = "\(screen.name) \(screen.summary) \(screen.description) \(screen.notes)".lowercased()
         return HRMobileAdsModule.allCases.filter { mod in
             guard modules.contains(mod) else { return false }
             return screenMentions(combined, mod)
